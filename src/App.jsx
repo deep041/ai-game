@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 import {
   BrainCircuit,
@@ -49,8 +49,15 @@ export default function App() {
 
   const [aiStats, setAiStats] = useState(INITIAL_STATS);
 
-  const [showVisualization, setShowVisualization] =
-    useState(true);
+  const [showVisualization, setShowVisualization] = useState(true);
+
+  const actionButtonRef = useRef(null);
+
+  useEffect(() => {
+    if (gameReady && status !== "playing") {
+      actionButtonRef.current?.focus();
+    }
+  }, [status, gameReady]);
 
   useEffect(() => {
     const onReady = () => setGameReady(true);
@@ -208,6 +215,7 @@ export default function App() {
                 </p>
 
                 <button
+                  ref={actionButtonRef}
                   className="primary-button"
                   onClick={isReady ? startGame : restartGame}
                   disabled={!gameReady}

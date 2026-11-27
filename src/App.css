@@ -564,3 +564,9 @@ kbd {
     display: none;
   }
 }
+
+.primary-button:focus {
+  outline: 2px solid #5eead4;
+  outline-offset: 4px;
+  box-shadow: 0 0 25px rgba(45, 212, 191, 0.25);
+}
