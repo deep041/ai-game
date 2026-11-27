@@ -113,10 +113,8 @@ export default function App() {
 
           <div>
             <h1>
-              MAZE<span>AI</span>
+              AI<span>GAME</span>
             </h1>
-
-            <p>Escape the labyrinth</p>
           </div>
         </div>
 
