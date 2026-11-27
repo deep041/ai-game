@@ -193,3 +193,17 @@ Search statistics are per search, not cumulative. Execution time varies by brows
 ## Current scope
 
 The current version uses one fixed maze, one enemy and BFS as its only pathfinding algorithm. The focus is on a simple playable game and a clear demonstration of classical AI. Additional levels, procedural maze generation and other algorithms are not part of the current implementation.
+
+## Adaptive Enemy Behaviour
+
+The enemy uses a rule-based next-move prediction mechanism combined with Breadth-First Search (BFS).
+
+The system records the player's last successful movement direction and predicts that the player will continue moving in the same direction. If the predicted cell is walkable and reachable, the enemy attempts to intercept the player using BFS. Otherwise, it falls back to chasing the player's current position.
+
+### Rule-Based Prediction vs Machine Learning
+
+This implementation is a rule-based prediction system, not a trained machine learning model.
+
+Although the enemy adapts its target based on real-time player behaviour, it does not train on historical datasets, learn model parameters, or optimize predictions through a training process.
+
+A trained machine learning model would instead learn movement patterns from collected gameplay data and use those learned patterns to predict future player movements.

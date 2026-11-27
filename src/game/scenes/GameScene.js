@@ -30,6 +30,8 @@ export default class GameScene extends Phaser.Scene
         this.enemyPosition = findCell(CELL.ENEMY);
         this.exitPosition = findCell(CELL.EXIT);
 
+        this.lastPlayerDirection = null;
+
         this.drawMaze();
         this.createExit();
         this.createPlayer();
@@ -437,6 +439,8 @@ export default class GameScene extends Phaser.Scene
                 {
                     this.enemyAI.calculatePath();
                 }
+
+                this.lastPlayerDirection = direction;
             },
         });
     }

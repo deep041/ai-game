@@ -1,6 +1,12 @@
 import { bfs } from "../algorithms/bfs";
 import { EventBus } from "../EventBus";
-import { MAZE, CELL_SIZE } from "../maps/maze";
+
+import
+    {
+        MAZE,
+        CELL_SIZE,
+        isWalkable,
+    } from "../maps/maze";
 
 export default class Enemy
 {
@@ -55,15 +61,20 @@ export default class Enemy
     {
         if (this.scene.gameOver) return;
 
-        const target = {
-            ...this.scene.playerPosition,
-        };
+        const player = { ...this.scene.playerPosition };
 
-        const result = bfs(
-            MAZE,
-            this.position,
-            target
-        );
+        let target = this.getPredictedPosition();
+
+        let result = bfs(MAZE, this.position, target);
+
+        // Fall back to normal chase if the prediction
+        // is unreachable or the enemy is already there.
+        if (!result.found || result.path.length <= 1)
+        {
+            target = player;
+
+            result = bfs(MAZE, this.position, target);
+        }
 
         this.lastResult = result;
         this.path = result.path;
@@ -209,5 +220,37 @@ export default class Enemy
     {
         this.stop();
         this.graphics?.destroy();
+    }
+
+    getPredictedPosition()
+    {
+        const player = this.scene.playerPosition;
+        const direction = this.scene.lastPlayerDirection;
+
+        const directions = {
+            up: { row: -1, col: 0 },
+            down: { row: 1, col: 0 },
+            left: { row: 0, col: -1 },
+            right: { row: 0, col: 1 },
+        };
+
+        const offset = directions[direction];
+
+        if (!offset)
+        {
+            return { ...player };
+        }
+
+        const predicted = {
+            row: player.row + offset.row,
+            col: player.col + offset.col,
+        };
+
+        if (isWalkable(predicted.row, predicted.col))
+        {
+            return predicted;
+        }
+
+        return { ...player };
     }
 }
